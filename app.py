@@ -590,7 +590,8 @@ def _calcular_saldos_base_propietario(prop, session_db):
 
 
 CORTE_PRESTAMO_ID_CRISTIAN = 10
-DEUDAS_COBRAR_CORTE_CRISTIAN = 33680.0  # Saldo actual de deudas_cierre al iniciar este tramo limpio
+CORTE_CIERRE_ID_CRISTIAN = 75
+DEUDAS_COBRAR_CORTE_CRISTIAN = 33680.0  # Saldo de deudas_cierre al iniciar este tramo limpio
 
 
 def calcular_saldos_propietario(prop, session_db=None):
@@ -611,6 +612,20 @@ def calcular_saldos_propietario(prop, session_db=None):
             "total_inyecciones": base["total_inyecciones"],
             "total_retiros": base["total_retiros"],
         }
+
+    # Cierres nuevos posteriores al corte ID 75
+    cierres_nuevos = (
+        sess.query(CierreDia)
+        .filter(CierreDia.id > CORTE_CIERRE_ID_CRISTIAN)
+        .all()
+    ) if "CierreDia" in globals() else []
+
+    efectivo_cierres_nuevos = 0.0
+    transf_cierres_nuevos = 0.0
+    for c in cierres_nuevos:
+        efectivo_cierres_nuevos += _efectivo_cierre_propietario(c, prop.id, sess)
+        if getattr(c, "total_transferencias", None):
+            transf_cierres_nuevos += float(c.total_transferencias or 0.0)
 
     # Deudas por cobrar actuales desde deudas_cierre
     deudas_actuales = _calcular_deudas_por_cobrar_propietario(prop, sess)
@@ -649,15 +664,16 @@ def calcular_saldos_propietario(prop, session_db=None):
                 total += float(p.saldo_pendiente or 0.0)
         return total
 
-    # Por defecto, los cobros de fiados de deudas_cierre entran a EFECTIVO
     delta_ef = (
-        cobrado_deudas_post_corte
+        efectivo_cierres_nuevos
+        + cobrado_deudas_post_corte
         + _sum_mov({"INYECCION", "DEVOLUCION_PRESTAMO"}, "EFECTIVO")
         - _sum_mov({"RETIRO"}, "EFECTIVO")
         - _sum_prestamos_nuevos("EFECTIVO")
     )
     delta_tr = (
-        _sum_mov({"INYECCION", "DEVOLUCION_PRESTAMO"}, "TRANSFERENCIA")
+        transf_cierres_nuevos
+        + _sum_mov({"INYECCION", "DEVOLUCION_PRESTAMO"}, "TRANSFERENCIA")
         - _sum_mov({"RETIRO"}, "TRANSFERENCIA")
         - _sum_prestamos_nuevos("TRANSFERENCIA")
     )
@@ -678,7 +694,6 @@ def calcular_saldos_propietario(prop, session_db=None):
         "total_inyecciones": base["total_inyecciones"],
         "total_retiros": base["total_retiros"],
     }
-
 def _construir_balance_propietario(prop, session_db=None):
     sess = session_db or db.session
     productos_prop = sess.query(Producto).filter_by(propietario_id=prop.id).all()
@@ -1889,11 +1904,18 @@ def obtener_detalle_cierre(id_cierre):
     for d in cierre.detalles:
         producto = db.session.get(Producto, d.producto_id) if d.producto_id else None
 
-        precio_costo = (
+        precio_costo = float(
             d.precio_costo
             if (hasattr(d, 'precio_costo') and d.precio_costo and d.precio_costo > 0)
-            else (producto.precio_costo if producto else 0.0)
+            else ((producto.precio_costo if producto else 0.0) or 0.0)
         )
+        precio_venta = float(
+            d.precio_venta
+            if (hasattr(d, 'precio_venta') and d.precio_venta is not None)
+            else ((producto.precio_venta if producto else 0.0) or 0.0)
+        )
+        vendidos = float(d.vendidos or 0.0)
+        subtotal = float(d.subtotal or 0.0)
 
         if hasattr(d, 'propietario_nombre') and d.propietario_nombre:
             propietario_nombre = d.propietario_nombre
@@ -1902,8 +1924,7 @@ def obtener_detalle_cierre(id_cierre):
         else:
             propietario_nombre = 'Sin Propietario'
 
-        ganancia_item = d.vendidos * (d.precio_venta - precio_costo)
-        venta_bruta_item = d.subtotal
+        ganancia_item = vendidos * (precio_venta - precio_costo)
 
         if propietario_nombre not in ganancias_por_propietario:
             ganancias_por_propietario[propietario_nombre] = 0.0
@@ -1916,16 +1937,16 @@ def obtener_detalle_cierre(id_cierre):
 
         if propietario_nombre not in ventas_brutas_por_propietario:
             ventas_brutas_por_propietario[propietario_nombre] = 0.0
-        ventas_brutas_por_propietario[propietario_nombre] += venta_bruta_item
+        ventas_brutas_por_propietario[propietario_nombre] += subtotal
 
         detalles.append({
             'nombre_producto': d.nombre_producto,
-            'precio_venta': d.precio_venta,
-            'stock_inicial': d.stock_inicial,
-            'entradas': d.entradas,
-            'stock_final': d.stock_final,
-            'vendidos': d.vendidos,
-            'subtotal': d.subtotal,
+            'precio_venta': precio_venta,
+            'stock_inicial': float(d.stock_inicial or 0.0),
+            'entradas': float(d.entradas or 0.0),
+            'stock_final': float(d.stock_final or 0.0),
+            'vendidos': vendidos,
+            'subtotal': subtotal,
         })
 
     for propietario_nombre in ganancias_por_propietario:
@@ -1954,7 +1975,7 @@ def obtener_detalle_cierre(id_cierre):
         esperado_efectivo = float(cierre.total_esperado or 0.0)
         diferencia_real = float(cierre.efectivo_caja or 0.0) - esperado_efectivo
     else:
-        fecha_cierre = cierre.fecha.date() if c.fecha else None
+        fecha_cierre = cierre.fecha.date() if cierre.fecha else None
         deudas_fecha = (
             DeudaCierre.query.filter(
                 func.date(DeudaCierre.fecha) == fecha_cierre
@@ -1970,7 +1991,7 @@ def obtener_detalle_cierre(id_cierre):
         'success': True,
         'cierre': {
             'id': cierre.id,
-            'fecha': cierre.fecha.strftime('%d/%m/%Y %I:%M %p'),
+            'fecha': cierre.fecha.strftime('%d/%m/%Y %I:%M %p') if cierre.fecha else '',
             'usuario_nombre': cierre.usuario_nombre,
             'total_esperado': esperado_efectivo,
             'total_transferencias': float(cierre.total_transferencias or 0.0),
@@ -1984,7 +2005,6 @@ def obtener_detalle_cierre(id_cierre):
         'ventas_brutas_propietarios': ventas_brutas_por_propietario,
         'descuentos_propietarios': descuentos_por_propietario,
     })
-
 
 # -----------------------------------------------------------------#
 # CUENTAS POR PAGAR
