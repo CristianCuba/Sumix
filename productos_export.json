@@ -1,0 +1,560 @@
+[
+  {
+    "id": 15,
+    "nombre": "ACEITE",
+    "categoria": "Alimentos",
+    "precio": 2750.0,
+    "stock": 12.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 143,
+    "nombre": "ACEITE 1L",
+    "categoria": "Alimentos",
+    "precio": 2950.0,
+    "stock": 22.0,
+    "descripcion": "Aceite ABRILSOJA de 1l",
+    "imagen": "aceite1l.jpg"
+  },
+  {
+    "id": 51,
+    "nombre": "AMBIENTADOR",
+    "categoria": "Aseo y Limpieza",
+    "precio": 550.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 145,
+    "nombre": "ARROZ",
+    "categoria": "Alimentos",
+    "precio": 500.0,
+    "stock": 797.25,
+    "descripcion": "Arroz Importado Grano Largo",
+    "imagen": ""
+  },
+  {
+    "id": 12,
+    "nombre": "ARROZ BOLSA",
+    "categoria": "Alimentos",
+    "precio": 800.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 23,
+    "nombre": "ATUN",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 600.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 84,
+    "nombre": "AZUCAR",
+    "categoria": "Alimentos",
+    "precio": 600.0,
+    "stock": 94.4,
+    "descripcion": "Azúcar Blanca MAGDALENA",
+    "imagen": ""
+  },
+  {
+    "id": 137,
+    "nombre": "BOLSAS",
+    "categoria": "Hogar y Empaque",
+    "precio": 10.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 100,
+    "nombre": "BREAKER 32AH",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 6700.0,
+    "stock": 2.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 102,
+    "nombre": "CHICHARO",
+    "categoria": "Alimentos",
+    "precio": 300.0,
+    "stock": 0.7999999999999972,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 87,
+    "nombre": "CHORIZO ESPECIAL",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 1500.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 139,
+    "nombre": "CHORIZO ESPECIAL 2LB",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 3500.0,
+    "stock": 2.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 109,
+    "nombre": "CHORIZO NORMAL",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 900.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 30,
+    "nombre": "CHUPA CHUPAS",
+    "categoria": "Dulces y Galletas",
+    "precio": 70.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 17,
+    "nombre": "CODITOS",
+    "categoria": "Alimentos",
+    "precio": 550.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 103,
+    "nombre": "CROQUETAS",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 300.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 50,
+    "nombre": "DESINCRUSTANE",
+    "categoria": "Aseo y Limpieza",
+    "precio": 550.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 119,
+    "nombre": "DETERGENTE 1KG",
+    "categoria": "Aseo y Limpieza",
+    "precio": 2000.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 10,
+    "nombre": "DETERGENTE 500G",
+    "categoria": "Aseo y Limpieza",
+    "precio": 800.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 5,
+    "nombre": "DISCO DE CORTE",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 350.0,
+    "stock": 18.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 3,
+    "nombre": "EXTENCION 10MTS",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 7000.0,
+    "stock": 1.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 2,
+    "nombre": "EXTENCION 25MTS",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 11500.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 7,
+    "nombre": "EXTENCION 5MTS",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 5000.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 29,
+    "nombre": "FRAZADA DE PISO",
+    "categoria": "Aseo y Limpieza",
+    "precio": 380.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 106,
+    "nombre": "FRIJOL",
+    "categoria": "Alimentos",
+    "precio": 450.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 107,
+    "nombre": "GALLETAS LATAS",
+    "categoria": "Dulces y Galletas",
+    "precio": 1500.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 9,
+    "nombre": "GALLETAS MILK",
+    "categoria": "Dulces y Galletas",
+    "precio": 140.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 113,
+    "nombre": "GALLETAS PARADAISE",
+    "categoria": "Dulces y Galletas",
+    "precio": 250.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 27,
+    "nombre": "GALLETAS SALTOBLOKS",
+    "categoria": "Dulces y Galletas",
+    "precio": 250.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 21,
+    "nombre": "GELATINA",
+    "categoria": "Dulces y Galletas",
+    "precio": 250.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 86,
+    "nombre": "HARINA",
+    "categoria": "Alimentos",
+    "precio": 550.0,
+    "stock": 54.8,
+    "descripcion": "Harina de Trigo DOLCEZZA",
+    "imagen": ""
+  },
+  {
+    "id": 142,
+    "nombre": "HUEVO",
+    "categoria": "Alimentos",
+    "precio": 120.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 134,
+    "nombre": "JABON DE LAVAR 150G",
+    "categoria": "Aseo y Limpieza",
+    "precio": 550.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 24,
+    "nombre": "JAMON DE POLLO",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 1000.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 146,
+    "nombre": "JAMON VISKIN",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 4200.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 56,
+    "nombre": "JAVAS NYLON",
+    "categoria": "Hogar y Empaque",
+    "precio": 15.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 138,
+    "nombre": "JAVAS NYLON grandes",
+    "categoria": "Hogar y Empaque",
+    "precio": 20.0,
+    "stock": 529.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 28,
+    "nombre": "JAVAS VIMA",
+    "categoria": "Hogar y Empaque",
+    "precio": 300.0,
+    "stock": 21.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 148,
+    "nombre": "Jabon Criollo",
+    "categoria": "Aseo y Limpieza",
+    "precio": 600.0,
+    "stock": 85.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 147,
+    "nombre": "Jabon Original",
+    "categoria": "Aseo y Limpieza",
+    "precio": 650.0,
+    "stock": 45.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 115,
+    "nombre": "LATA MAIZ",
+    "categoria": "Condimentos",
+    "precio": 900.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 114,
+    "nombre": "LATAS CARNE",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 3000.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 11,
+    "nombre": "LECHE CONDENSADA",
+    "categoria": "Alimentos",
+    "precio": 750.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 52,
+    "nombre": "LEGIA DE CLORO",
+    "categoria": "Aseo y Limpieza",
+    "precio": 800.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 112,
+    "nombre": "MANTEQUILLA",
+    "categoria": "Alimentos",
+    "precio": 700.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 128,
+    "nombre": "PASTA DE TOMATE",
+    "categoria": "Alimentos",
+    "precio": 850.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 140,
+    "nombre": "PASTA DE TOMATE 800G",
+    "categoria": "Alimentos",
+    "precio": 1800.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 129,
+    "nombre": "PASTA DENTAL",
+    "categoria": "Aseo y Limpieza",
+    "precio": 600.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 123,
+    "nombre": "PICADILLO",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 750.0,
+    "stock": 424.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 1,
+    "nombre": "PILAS",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 150.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 144,
+    "nombre": "POLLO",
+    "categoria": "Cárnicos y Embutidos",
+    "precio": 9000.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 8,
+    "nombre": "PRECINTA",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 1200.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 4,
+    "nombre": "PROTECTOR DE VOLTAJE",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 6000.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 101,
+    "nombre": "RESISTENCIA",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 4900.0,
+    "stock": 1.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 125,
+    "nombre": "SAL",
+    "categoria": "Condimentos",
+    "precio": 180.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 55,
+    "nombre": "SAZON",
+    "categoria": "Condimentos",
+    "precio": 70.0,
+    "stock": 2.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 126,
+    "nombre": "SAZON COMPLETO",
+    "categoria": "Condimentos",
+    "precio": 850.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 135,
+    "nombre": "SOPA INSTANTANEA",
+    "categoria": "Alimentos",
+    "precio": 350.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 48,
+    "nombre": "SPAN",
+    "categoria": "Aseo y Limpieza",
+    "precio": 950.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 149,
+    "nombre": "Sazon Tropical",
+    "categoria": "General",
+    "precio": 70.0,
+    "stock": 351.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 127,
+    "nombre": "TOHALLITAS HUMEDAS",
+    "categoria": "Aseo y Limpieza",
+    "precio": 1000.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  },
+  {
+    "id": 6,
+    "nombre": "TOMACORRIENTE 20A",
+    "categoria": "Ferretería y Eléctrico",
+    "precio": 2800.0,
+    "stock": 0.0,
+    "descripcion": "",
+    "imagen": ""
+  }
+]

@@ -188,6 +188,9 @@ class Producto(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     codigo = db.Column(db.String(50), nullable=True)
     nombre = db.Column(db.String(100), nullable=False)
+    categoria = db.Column(db.String(80), nullable=True, default='General')
+    descripcion = db.Column(db.Text, nullable=True)
+    imagen = db.Column(db.String(255), nullable=True)
     unidad_medida = db.Column(db.String(20), default='unidad')
     propietario_id = db.Column(db.Integer, db.ForeignKey('propietarios.id'), nullable=True)
 
@@ -333,6 +336,8 @@ class MovimientoStock(db.Model):
     almacen_origen = db.relationship('Almacen', foreign_keys=[almacen_origen_id], backref='movimientos_salida')
     almacen_destino = db.relationship('Almacen', foreign_keys=[almacen_destino_id], backref='movimientos_entrada')
     usuario = db.relationship('Usuario', backref='movimientos_stock')
+
+
 
 # -----------------------------------------------------------------#
 # CONTROL DE RUTAS Y NAVEGACIÓN
@@ -557,7 +562,6 @@ def _calcular_saldos_base_propietario(prop, session_db):
         + inyecciones_efectivo
         - retiros_efectivo
         + cobros_deudas_efectivo
-        + devoluciones_prest_efectivo
         - prestamos_efectivo
         - compras_efectivo
         + ajuste_movimientos
@@ -567,7 +571,6 @@ def _calcular_saldos_base_propietario(prop, session_db):
         + inyecciones_transf
         - retiros_transf
         + cobros_deudas_transf
-        + devoluciones_prest_transf
         - prestamos_transf
         - compras_transf
     )
@@ -631,7 +634,7 @@ def calcular_saldos_propietario(prop, session_db=None):
     deudas_actuales = _calcular_deudas_por_cobrar_propietario(prop, sess)
     cobrado_deudas_post_corte = max(0.0, DEUDAS_COBRAR_CORTE_CRISTIAN - deudas_actuales)
 
-    # Movimientos de capital reales (sin cobros de fiados)
+    # Movimientos de capital reales (sin cobros de fiados ni devoluciones duplicadas de préstamos)
     movs = sess.query(MovimientoCapital).filter_by(propietario_id=prop.id).all()
 
     # Préstamos pendientes nuevos (posteriores al corte ID 10)
@@ -667,13 +670,13 @@ def calcular_saldos_propietario(prop, session_db=None):
     delta_ef = (
         efectivo_cierres_nuevos
         + cobrado_deudas_post_corte
-        + _sum_mov({"INYECCION", "DEVOLUCION_PRESTAMO"}, "EFECTIVO")
+        + _sum_mov({"INYECCION"}, "EFECTIVO")
         - _sum_mov({"RETIRO"}, "EFECTIVO")
         - _sum_prestamos_nuevos("EFECTIVO")
     )
     delta_tr = (
         transf_cierres_nuevos
-        + _sum_mov({"INYECCION", "DEVOLUCION_PRESTAMO"}, "TRANSFERENCIA")
+        + _sum_mov({"INYECCION"}, "TRANSFERENCIA")
         - _sum_mov({"RETIRO"}, "TRANSFERENCIA")
         - _sum_prestamos_nuevos("TRANSFERENCIA")
     )
@@ -735,6 +738,52 @@ def _construir_balance_propietario(prop, session_db=None):
 # ==========================================
 # RUTAS PARA EL MÓDULO DE BALANCE Y PATRIMONIO
 # ==========================================
+@app.route('/admin/exportar-catalogo-json')
+def exportar_catalogo_json():
+    if 'user' not in session or session.get('rol') != 'admin':
+        return redirect(url_for('login'))
+
+    try:
+        productos = (
+            Producto.query
+            .options(joinedload(Producto.stocks))
+            .filter(or_(Producto.activo == True, Producto.activo.is_(None)))
+            .order_by(Producto.nombre.asc())
+            .all()
+        )
+
+        catalogo = []
+        for p in productos:
+            stock_total = float(p.cantidad_total or 0.0)
+            categoria = (p.categoria or "General").strip()
+            descripcion = (p.descripcion or "").strip()
+            imagen = (p.imagen or "").strip()
+
+            catalogo.append({
+                "id": p.id,
+                "nombre": p.nombre,
+                "categoria": categoria,
+                "precio": float(p.precio_venta or 0.0),
+                "stock": stock_total,
+                "descripcion": descripcion,
+                "imagen": imagen
+            })
+
+        json_bytes = json.dumps(catalogo, ensure_ascii=False, indent=2).encode('utf-8')
+        ruta_temporal = os.path.join(app.root_path, 'productos_export.json')
+        with open(ruta_temporal, 'wb') as f:
+            f.write(json_bytes)
+
+        return send_file(
+            ruta_temporal,
+            mimetype='application/json',
+            as_attachment=True,
+            download_name='productos.json'
+        )
+    except Exception as e:
+        flash(f"Error al generar el JSON del catálogo: {str(e)}", "error")
+        return redirect(url_for('vista_admin'))
+    
 @app.route('/admin/balance')
 def vista_balance():
     if 'user' not in session or session.get('rol') != 'admin':
@@ -1670,6 +1719,19 @@ def editar_producto(id):
     producto = Producto.query.get_or_404(id)
 
     producto.nombre = request.form.get('nombre')
+    producto.categoria = (request.form.get('categoria') or 'General').strip()
+    producto.descripcion = (request.form.get('descripcion') or '').strip()
+
+    # Si viene un archivo subido en request.files['imagen'], guárdalo;
+    # si no, respeta lo que ya tenía producto.imagen (o texto si lo envían como form)
+    archivo_imagen = request.files.get('imagen') if hasattr(request, 'files') else None
+    if archivo_imagen and archivo_imagen.filename:
+        ruta_guardada = guardar_imagen_producto(archivo_imagen)
+        if ruta_guardada:
+            producto.imagen = ruta_guardada
+    elif 'imagen' in request.form:
+        producto.imagen = (request.form.get('imagen') or '').strip()
+
     producto.unidad_medida = request.form.get('unidad_medida', 'u')
     producto.precio_costo = float(request.form.get('precio_costo', 0.0))
     producto.precio_venta = float(request.form.get('precio_venta', 0.0))
